@@ -1,4 +1,4 @@
-"""Mosca de Seguranca do Escudo Hospital.
+"""Mosca de Seguranca da Mosca Emissor.
 Obscura, silenciosa, tipo fantasma/mosca na parede: ve tudo, nao se mostra.
 Agil na anomalia: bloqueio imediato + alerta silencioso codificado.
 Defensivo/educacional.
@@ -17,10 +17,9 @@ class MoscaSeguranca:
 
     def vigiar(self, origem, acao):
         """Retorna None se normal (invisivel). Bloqueia na anomalia."""
-        a = acao.lower()
-        anomalias = ["pix", "senha", "prontuario sem permissao", "porta bloqueada",
-                     "acompanhante errado", "exame sem autorizacao", "banco exposto",
-                     "golpe", "invasao", "exploit"]
+        a = str(acao).lower()
+        anomalias = ["apagar eventos", "adulterar", "forjar", "senha", "golpe",
+                     "invasao", "exploit", "banco exposto", "sem permissao"]
         if origem in self._bloqueados:
             self._anotar(f"bloqueado tentou de novo: {origem}")
             return "BLOQUEIO IMEDIATO"
@@ -33,9 +32,9 @@ class MoscaSeguranca:
         return None  # mosca invisivel, tudo normal
 
     def integridade(self, dados):
-        return hashlib.sha256(dados.encode()).hexdigest()
+        return hashlib.sha256(str(dados).encode()).hexdigest()
 
 if __name__ == "__main__":
     m = MoscaSeguranca()
-    print(m.vigiar("recepcao", "agendamento normal"))   # None, invisivel
-    print(m.vigiar("estranho", "golpe pix por telefone"))
+    print(m.vigiar("emissor", "emitir evento normal"))   # None, invisivel
+    print(m.vigiar("estranho", "adulterar eventos"))
